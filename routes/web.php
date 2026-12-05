@@ -10,7 +10,9 @@ use App\Http\Controllers\MasterController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\SecurityController;
+use App\Http\Controllers\ProfileController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,10 +26,26 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('login'));
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->middleware('guest')->name('login');
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('guest')->name('login.store');
+Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware(['guest', 'throttle:10,1'])->name('login.store');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'create'])->name('two-factor.challenge');
+    Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'store'])->middleware('throttle:10,1')->name('two-factor.challenge.store');
+});
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+
+    Route::get('/profile/security', [SecurityController::class, 'show'])->name('profile.security');
+    Route::post('/profile/security/two-factor/enable', [SecurityController::class, 'enable'])->name('profile.two-factor.enable');
+    Route::post('/profile/security/two-factor/confirm', [SecurityController::class, 'confirm'])->name('profile.two-factor.confirm');
+    Route::post('/profile/security/two-factor/recovery-codes', [SecurityController::class, 'regenerate'])->name('profile.two-factor.recovery');
+    Route::delete('/profile/security/two-factor', [SecurityController::class, 'disable'])->name('profile.two-factor.disable');
+
     Route::get('/dashboard', [EventController::class, 'dashboard'])->name('dashboard');
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');

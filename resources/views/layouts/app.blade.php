@@ -174,10 +174,13 @@
                 Settings
             </a>
 
+            <a class="nav-link" href="{{ route('profile.edit') }}">
+                <i class="bi bi-person-circle"></i> Profile
+            </a>
+            
             <a class="nav-link" href="{{ route('logs.index') }}">
                 Logs
             </a>
-
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
 
