@@ -43,7 +43,7 @@ trait HandlesFileUploads
     {
         $media = $this->getFirstMedia($collection);
 
-        if (!$media) {
+        if (! $media) {
             return null;
         }
 
@@ -57,11 +57,11 @@ trait HandlesFileUploads
     {
         $media = $this->getFirstMedia($collection);
 
-        if (!$media || !Storage::disk($media->disk)->exists($media->getPathRelativeToRoot())) {
+        if (! $media || ! Storage::disk($media->disk)->exists($media->getPathRelativeToRoot())) {
             return null;
         }
 
-        return 'data:' . $media->mime_type . ';base64,'
-            . base64_encode(Storage::disk($media->disk)->get($media->getPathRelativeToRoot()));
+        return 'data:'.$media->mime_type.';base64,'
+            .base64_encode(Storage::disk($media->disk)->get($media->getPathRelativeToRoot()));
     }
 }

@@ -19,6 +19,6 @@ class TestLogJob implements ShouldQueue
 
     public function handle(): void
     {
-        Log::info('TestLogJob ran: ' . $this->message . ' at ' . now());
+        Log::info('TestLogJob ran: '.$this->message.' at '.now());
     }
 }

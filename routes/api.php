@@ -1,19 +1,31 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\V1\AuthTokenController;
+use App\Http\Controllers\Api\V1\EventController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::prefix('v1')->group(function () {
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+    // public
+    Route::post('auth/token', [AuthTokenController::class, 'store'])->middleware('throttle:5,1');
+
+    // token required
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('me', [AuthTokenController::class, 'show']);
+        Route::delete('auth/token', [AuthTokenController::class, 'destroy']);
+
+        Route::get('catalog', [EventController::class, 'catalog']);
+
+        Route::apiResource('events', EventController::class)->only(['index', 'store', 'show']);
+        Route::post('events/{event}/verify', [EventController::class, 'verify']);
+        Route::put('events/{event}/budget', [EventController::class, 'saveBudget']);
+        Route::post('events/{event}/expenses', [EventController::class, 'addExpense']);
+        Route::post('events/{event}/ratings', [EventController::class, 'rate']);
+
+        Route::scopeBindings()->group(function () {
+            Route::post('events/{event}/agenda', [EventController::class, 'addAgenda']);
+            Route::put('events/{event}/agenda/{agendaItem}', [EventController::class, 'updateAgenda']);
+            Route::delete('events/{event}/agenda/{agendaItem}', [EventController::class, 'removeAgenda']);
+        });
+    });
 });

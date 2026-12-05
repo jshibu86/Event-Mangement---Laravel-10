@@ -29,11 +29,11 @@ class ContributorController extends Controller
     public function store(Request $r)
     {
         $data = $r->validate([
-            'name'        => 'required|max:255',
-            'email'       => 'nullable|email|max:255',
-            'phone'       => 'nullable|max:50',
+            'name' => 'required|max:255',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|max:50',
             'description' => 'nullable',
-            'photo'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $contributor = Contributor::create(collect($data)->except('photo')->all());
@@ -48,11 +48,11 @@ class ContributorController extends Controller
     public function update(Request $r, Contributor $contributor)
     {
         $data = $r->validate([
-            'name'         => 'required|max:255',
-            'email'        => 'nullable|email|max:255',
-            'phone'        => 'nullable|max:50',
-            'description'  => 'nullable',
-            'photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'name' => 'required|max:255',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|max:50',
+            'description' => 'nullable',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'remove_photo' => 'nullable|boolean',
         ]);
 
@@ -70,11 +70,11 @@ class ContributorController extends Controller
     public function toggle(Contributor $contributor)
     {
         $contributor->update([
-            'status' => !$contributor->status,
+            'status' => ! $contributor->status,
         ]);
 
         return response()->json([
-            'ok'     => true,
+            'ok' => true,
             'status' => $contributor->status,
         ]);
     }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\AppSetting;
@@ -129,7 +130,7 @@ class CollectionController extends Controller
             'brandName' => $brandName,
         ])
             ->setPaper('a4')
-            ->stream('collection-' . $event->id . '.pdf');
+            ->stream('collection-'.$event->id.'.pdf');
     }
 
     private function totals(Event $event)

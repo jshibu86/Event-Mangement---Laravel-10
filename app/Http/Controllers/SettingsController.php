@@ -34,8 +34,8 @@ class SettingsController extends Controller
         }
 
         // Only tell the view whether a password exists, never the password itself
-        $settings['has_gmail_password'] = !!AppSetting::value('mail_gmail_app_password');
-        $settings['has_mailtrap_password'] = !!AppSetting::value('mailtrap_password');
+        $settings['has_gmail_password'] = (bool) AppSetting::value('mail_gmail_app_password');
+        $settings['has_mailtrap_password'] = (bool) AppSetting::value('mailtrap_password');
 
         return view('settings.edit', compact('settings'));
     }
@@ -78,7 +78,7 @@ class SettingsController extends Controller
 
         // Passwords: saved only when a new value is typed, so an empty field keeps the old one
         foreach (['mail_gmail_app_password', 'mailtrap_password'] as $key) {
-            if (!empty($data[$key])) {
+            if (! empty($data[$key])) {
                 AppSetting::updateOrCreate(['key' => $key], ['value' => $data[$key]]);
             }
         }

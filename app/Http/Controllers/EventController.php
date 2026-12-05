@@ -5,13 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\EventAgendaItem;
 use App\Models\EventBudget;
-use App\Models\EventExpense;
 use App\Models\Game;
 use App\Models\Program;
 use App\Models\Rating;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+
 class EventController extends Controller
 {
     public function dashboard()
@@ -120,7 +120,7 @@ class EventController extends Controller
         EventAgendaItem $agendaItem
     ) {
         abort_if($event->status !== 'draft', 403);
-        
+
         $agendaItem->delete();
 
         return back()->with('success', 'Agenda item removed.');
@@ -186,13 +186,13 @@ class EventController extends Controller
             'notes' => 'nullable',
         ]);
 
-           DB::transaction(function () use ($request, $event, $data) {
-                $expense = $event->expenses()->create(collect($data)->except('bill')->all());
+        DB::transaction(function () use ($request, $event, $data) {
+            $expense = $event->expenses()->create(collect($data)->except('bill')->all());
 
-                if ($request->hasFile('bill')) {
-                    $expense->addMediaFromRequest('bill')->toMediaCollection('bills');
-                }
-            });
+            if ($request->hasFile('bill')) {
+                $expense->addMediaFromRequest('bill')->toMediaCollection('bills');
+            }
+        });
 
         return back()->with('success', 'Extra expense added.');
     }

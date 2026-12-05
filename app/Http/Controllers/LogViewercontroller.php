@@ -25,13 +25,13 @@ class LogViewercontroller extends Controller
 
         $search = trim((string) $request->input('q', ''));
 
-        $file    = $this->latestLogFile();
+        $file = $this->latestLogFile();
         $entries = [];
-        $total   = 0;
-        $size    = 0;
+        $total = 0;
+        $size = 0;
 
         if ($file) {
-            $size    = (int) filesize($file);
+            $size = (int) filesize($file);
             $entries = array_reverse($this->parse($this->readTail($file))); // newest first
 
             if ($level !== '') {
@@ -40,23 +40,23 @@ class LogViewercontroller extends Controller
             if ($search !== '') {
                 $entries = array_values(array_filter(
                     $entries,
-                    fn ($e) => stripos($e['message'] . ' ' . $e['stack'], $search) !== false
+                    fn ($e) => stripos($e['message'].' '.$e['stack'], $search) !== false
                 ));
             }
 
-            $total   = count($entries);
+            $total = count($entries);
             $entries = array_slice($entries, 0, $limit);
         }
 
         return view('logs.index', [
-            'file'    => $file,
-            'size'    => $size,
+            'file' => $file,
+            'size' => $size,
             'entries' => $entries,
-            'total'   => $total,
-            'limit'   => $limit,
-            'level'   => $level,
-            'search'  => $search,
-            'levels'  => self::LEVELS,
+            'total' => $total,
+            'limit' => $limit,
+            'level' => $level,
+            'search' => $search,
+            'levels' => self::LEVELS,
         ]);
     }
 
@@ -65,7 +65,7 @@ class LogViewercontroller extends Controller
     {
         $file = $this->latestLogFile();
 
-        if (!$file) {
+        if (! $file) {
             return redirect()->route('logs.index')->with('success', 'There is no log file to clear.');
         }
 
@@ -75,16 +75,16 @@ class LogViewercontroller extends Controller
         }
 
         // Leave a trace of who cleared it
-        Log::info('Log file ' . basename($file) . ' was cleared by ' . ($request->user()->email ?? 'unknown user'));
+        Log::info('Log file '.basename($file).' was cleared by '.($request->user()->email ?? 'unknown user'));
 
-        return redirect()->route('logs.index')->with('success', basename($file) . ' cleared.');
+        return redirect()->route('logs.index')->with('success', basename($file).' cleared.');
     }
 
     /** Newest laravel*.log file (works with both the single and daily log channels). */
     private function latestLogFile(): ?string
     {
         $files = glob(storage_path('logs/laravel*.log')) ?: [];
-        if (!$files) {
+        if (! $files) {
             return null;
         }
         usort($files, fn ($a, $b) => filemtime($b) <=> filemtime($a));
@@ -95,11 +95,11 @@ class LogViewercontroller extends Controller
     private function readTail(string $file): string
     {
         $handle = @fopen($file, 'rb');
-        if (!$handle) {
+        if (! $handle) {
             return '';
         }
 
-        $size  = (int) filesize($file);
+        $size = (int) filesize($file);
         $start = max(0, $size - self::READ_BYTES);
         if ($start > 0) {
             fseek($handle, $start);
@@ -124,7 +124,7 @@ class LogViewercontroller extends Controller
         $entries = [];
         foreach ($chunks as $chunk) {
             // The first chunk may start in the middle of an entry; it won't match and is skipped.
-            if (!preg_match('/^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\] (\w+)\.(\w+): (.*)$/s', rtrim($chunk), $m)) {
+            if (! preg_match('/^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\] (\w+)\.(\w+): (.*)$/s', rtrim($chunk), $m)) {
                 continue;
             }
 
@@ -132,12 +132,12 @@ class LogViewercontroller extends Controller
             $level = strtoupper($m[3]);
 
             $entries[] = [
-                'date'    => $m[1],
-                'env'     => $m[2],
-                'level'   => $level,
-                'color'   => $this->color($level),
+                'date' => $m[1],
+                'env' => $m[2],
+                'level' => $level,
+                'color' => $this->color($level),
                 'message' => mb_substr(trim($parts[0]), 0, 1000),
-                'stack'   => trim($parts[1] ?? ''),
+                'stack' => trim($parts[1] ?? ''),
             ];
         }
 
@@ -148,9 +148,9 @@ class LogViewercontroller extends Controller
     {
         return match ($level) {
             'EMERGENCY', 'ALERT', 'CRITICAL', 'ERROR' => 'danger',
-            'WARNING'                                  => 'warning',
-            'NOTICE', 'INFO'                           => 'info',
-            default                                    => 'secondary',
+            'WARNING' => 'warning',
+            'NOTICE', 'INFO' => 'info',
+            default => 'secondary',
         };
     }
 }

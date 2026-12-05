@@ -2,15 +2,16 @@
 
 namespace App\Models;
 
+use App\Traits\HandlesFileUploads;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use App\Traits\HandlesFileUploads;
+
 class AppSetting extends Model implements HasMedia
 {
     use HandlesFileUploads;
 
     protected $table = 'app_settings';
+
     protected $guarded = [];
 
     public static function value(string $key, mixed $default = null): mixed

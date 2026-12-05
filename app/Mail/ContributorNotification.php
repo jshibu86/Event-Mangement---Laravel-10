@@ -17,8 +17,8 @@ class ContributorNotification extends Mailable
     public function build()
     {
         $brandName = AppSetting::value('site_name', 'Festiva');
-        $logo      = AppSetting::value('logo');
-        $disk      = Storage::disk(AppSetting::mediaDisk());
+        $logo = AppSetting::value('logo');
+        $disk = Storage::disk(AppSetting::mediaDisk());
 
         $logoData = $logoMime = $logoName = null;
         if ($logo && $disk->exists($logo)) {
@@ -32,9 +32,9 @@ class ContributorNotification extends Mailable
         return $this->subject($this->subjectLine)
             ->markdown('mail.contributor-notification', [
                 'brandName' => $brandName,
-                'logoData'  => $logoData,
-                'logoMime'  => $logoMime,
-                'logoName'  => $logoName,
+                'logoData' => $logoData,
+                'logoMime' => $logoMime,
+                'logoName' => $logoName,
             ]);
     }
 }
