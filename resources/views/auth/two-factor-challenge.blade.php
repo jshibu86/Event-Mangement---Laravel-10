@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two-factor check — Festiva</title>
+<title>Two-factor check — {{ $brandName ?? 'Festiva' }}</title>
+@if(!empty($brandLogoUrl))<link rel="icon" href="{{ $brandLogoUrl }}">@endif
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
@@ -24,6 +25,7 @@
   .help[open] summary::after{transform:rotate(180deg)}
   .help ul{font-size:.85rem;opacity:.9;padding-left:1.1rem;margin:.6rem 0 0}
   .help li{margin-bottom:.4rem}
+   .brand-logo{max-height:48px;max-width:180px;object-fit:contain;background:rgba(255,255,255,.95);padding:8px 12px;border-radius:12px}
   @media (max-width:767.98px){
     body{place-items:start center;padding:12px}
     .login-card{border-radius:20px}

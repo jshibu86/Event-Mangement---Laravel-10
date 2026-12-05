@@ -59,7 +59,6 @@
         .brand {
             background: linear-gradient(125deg, #5b2d90, #e04b70);
         }
-
         .hero {
             background: linear-gradient(115deg, #47216e, #bd4167);
             color: #fff;
@@ -177,7 +176,7 @@
             <a class="nav-link" href="{{ route('profile.edit') }}">
                 <i class="bi bi-person-circle"></i> Profile
             </a>
-            
+
             <a class="nav-link" href="{{ route('logs.index') }}">
                 Logs
             </a>
