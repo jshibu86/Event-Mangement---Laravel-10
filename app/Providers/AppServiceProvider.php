@@ -46,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('viewApiDocs', function ($user = null) {
             // open locally (the package already allows local); elsewhere only chosen users
-            return $user && in_array($user->email, ['you@company.com']);   // adjust to your own rule
+            return $user !== null;   // adjust to your own rule
         });
     }
 }
