@@ -14,7 +14,19 @@ class SiteMedia
 {
     public static function disk(): Filesystem
     {
-        return Storage::disk(config('site.disk', 'public'));
+        return Storage::disk(static::diskName());
+    }
+
+    /** Same rule as HandlesFileUploads::mediaDisk(public: true). */
+    public static function diskName(): string
+    {
+        if ($override = config('site.disk')) {
+            return $override;
+        }
+
+        $disk = config('filesystems.media_disk', 'public');
+
+        return $disk === 's3' ? 's3_public' : $disk;
     }
 
     /** Save an uploaded image under a random name and return its path. */

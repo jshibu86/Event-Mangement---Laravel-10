@@ -19,7 +19,7 @@ return [
     'public_url' => env('SITE_PUBLIC_URL'),
 
     // Disk used for uploaded website images (run "php artisan storage:link" once).
-    'disk' => env('SITE_MEDIA_DISK', 'public'),
+    'disk' => env('SITE_MEDIA_DISK'),
 
     // Contact form: most messages one IP address may send per day.
     'contact_daily_limit' => 30,
