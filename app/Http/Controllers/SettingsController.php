@@ -8,7 +8,7 @@ use App\Services\MailSettings;
 use App\Traits\HandlesFileUploads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-
+use Illuminate\Support\Str;
 class SettingsController extends Controller
 {
     use HandlesFileUploads;
