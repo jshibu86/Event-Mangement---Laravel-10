@@ -1,0 +1,33 @@
+<?php
+// ---------------------------------------------------------------------------
+// 2) routes/web.php
+//
+// Add the use lines at the top, and this group INSIDE your existing
+// Route::middleware('auth')->group(function () { ... });
+// ---------------------------------------------------------------------------
+
+use App\Http\Controllers\Website\ContentController as WebsiteContentController;
+use App\Http\Controllers\Website\MessageController as WebsiteMessageController;
+use App\Http\Controllers\Website\PortfolioEventController;
+use App\Http\Controllers\Website\ReviewController as WebsiteReviewController;
+use App\Http\Controllers\Website\ServiceController as WebsiteServiceController;
+
+    Route::prefix('website')->name('website.')->group(function () {
+        Route::get('/', fn () => redirect()->route('website.content.edit'))->name('index');
+
+        Route::get('content', [WebsiteContentController::class, 'edit'])->name('content.edit');
+        Route::put('content/{group}', [WebsiteContentController::class, 'update'])->name('content.update');
+
+        Route::resource('services', WebsiteServiceController::class)->except('show');
+        Route::resource('reviews', WebsiteReviewController::class)->except('show');
+
+        Route::resource('events', PortfolioEventController::class)->except('show')->parameters(['events' => 'siteEvent']);
+        Route::delete('events/{siteEvent}/photos/{photo}', [PortfolioEventController::class, 'destroyPhoto'])->name('events.photos.destroy');
+
+        Route::get('messages', [WebsiteMessageController::class, 'index'])->name('messages.index');
+        Route::get('messages/{message}', [WebsiteMessageController::class, 'show'])->name('messages.show');
+        Route::post('messages/{message}/reply', [WebsiteMessageController::class, 'reply'])->name('messages.reply');
+        Route::post('messages/{message}/replies/{reply}/resend', [WebsiteMessageController::class, 'resend'])->name('messages.resend');
+        Route::patch('messages/{message}/status', [WebsiteMessageController::class, 'status'])->name('messages.status');
+        Route::delete('messages/{message}', [WebsiteMessageController::class, 'destroy'])->name('messages.destroy');
+    });

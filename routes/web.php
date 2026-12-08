@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\SecurityController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Website\ContentController as WebsiteContentController;
+use App\Http\Controllers\Website\MessageController as WebsiteMessageController;
+use App\Http\Controllers\Website\PortfolioEventController;
+use App\Http\Controllers\Website\ReviewController as WebsiteReviewController;
+use App\Http\Controllers\Website\ServiceController as WebsiteServiceController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -80,6 +85,26 @@ Route::middleware('auth')->group(function () {
     Route::get('events/{event}/collection/pdf', [CollectionController::class, 'pdf'])->name('events.collection.pdf');
     Route::get('events/{event}/notifications', [NotificationController::class, 'show'])->name('events.notifications');
     Route::post('events/{event}/notifications', [NotificationController::class, 'send'])->name('events.notifications.send');
+
+    Route::prefix('website')->name('website.')->group(function () {
+        Route::get('/', fn () => redirect()->route('website.content.edit'))->name('index');
+
+        Route::get('content', [WebsiteContentController::class, 'edit'])->name('content.edit');
+        Route::put('content/{group}', [WebsiteContentController::class, 'update'])->name('content.update');
+
+        Route::resource('services', WebsiteServiceController::class)->except('show');
+        Route::resource('reviews', WebsiteReviewController::class)->except('show');
+
+        Route::resource('events', PortfolioEventController::class)->except('show')->parameters(['events' => 'siteEvent']);
+        Route::delete('events/{siteEvent}/photos/{photo}', [PortfolioEventController::class, 'destroyPhoto'])->name('events.photos.destroy');
+
+        Route::get('messages', [WebsiteMessageController::class, 'index'])->name('messages.index');
+        Route::get('messages/{message}', [WebsiteMessageController::class, 'show'])->name('messages.show');
+        Route::post('messages/{message}/reply', [WebsiteMessageController::class, 'reply'])->name('messages.reply');
+        Route::post('messages/{message}/replies/{reply}/resend', [WebsiteMessageController::class, 'resend'])->name('messages.resend');
+        Route::patch('messages/{message}/status', [WebsiteMessageController::class, 'status'])->name('messages.status');
+        Route::delete('messages/{message}', [WebsiteMessageController::class, 'destroy'])->name('messages.destroy');
+    });
 });
 
 // Log Actions

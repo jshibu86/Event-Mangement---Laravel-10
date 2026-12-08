@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\V1\AuthTokenController;
 use App\Http\Controllers\Api\V1\EventController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\TwoFactorController;
+use App\Http\Controllers\Api\V1\Site\ContactController as SiteContactController;
+use App\Http\Controllers\Api\V1\Site\SiteController;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
 
@@ -37,5 +39,18 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
             Route::put('events/{event}/agenda/{agendaItem}', [EventController::class, 'updateAgenda']);
             Route::delete('events/{event}/agenda/{agendaItem}', [EventController::class, 'removeAgenda']);
         });
+    });
+
+    // public website content (no login, read-only; there are no prices in it)
+    Route::prefix('site')->name('site.')->group(function () {
+        Route::middleware('throttle:120,1')->group(function () {
+            Route::get('settings', [SiteController::class, 'settings'])->name('settings');
+            Route::get('services', [SiteController::class, 'services'])->name('services');
+            Route::get('reviews', [SiteController::class, 'reviews'])->name('reviews');
+            Route::get('events', [SiteController::class, 'events'])->name('events');
+            Route::get('events/{slug}', [SiteController::class, 'event'])->name('events.show');
+        });
+
+        Route::post('contact', [SiteContactController::class, 'store'])->middleware('throttle:5,1')->name('contact');
     });
 });

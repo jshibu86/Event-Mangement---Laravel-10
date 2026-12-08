@@ -114,7 +114,35 @@
             max-width: 150px;
             object-fit: contain;
         }
+        .dropdown-menu {
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px #32205d26;
+            padding: .4rem;
+        }
 
+        .dropdown-menu .dropdown-item {
+            color: var(--ink);
+            border-radius: 9px;
+            padding: .5rem .75rem;
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item.active {
+            background: var(--line);
+            color: var(--ink);
+        }
+
+        .dropdown-menu .dropdown-divider {
+            border-color: var(--line);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            font-weight: 600;
+        }
         @media (max-width: 767px) {
             body.app-bg-pattern {
                 background-attachment: scroll;
@@ -168,7 +196,73 @@
             <a class="nav-link" href="{{ route('events.index') }}">
                 Events
             </a>
+            @php
+                $unreadWebsiteMessages = \App\Models\SiteContactMessage::where('status', 'new')->count();
+            @endphp
 
+            <div class="nav-item dropdown">
+                <a
+                    class="nav-link dropdown-toggle {{ request()->routeIs('website.*') ? 'active' : '' }}"
+                    href="#"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                >
+                    <i class="bi bi-globe2"></i> Website
+
+                    @if ($unreadWebsiteMessages > 0)
+                        <span class="badge rounded-pill text-bg-danger">{{ $unreadWebsiteMessages }}</span>
+                    @endif
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item {{ request()->routeIs('website.content.*') ? 'active' : '' }}"
+                           href="{{ route('website.content.edit') }}">
+                            <i class="bi bi-pencil-square me-2"></i> Page content
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {{ request()->routeIs('website.services.*') ? 'active' : '' }}"
+                           href="{{ route('website.services.index') }}">
+                            <i class="bi bi-stars me-2"></i> Services
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {{ request()->routeIs('website.events.*') ? 'active' : '' }}"
+                           href="{{ route('website.events.index') }}">
+                            <i class="bi bi-images me-2"></i> Past events &amp; photos
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {{ request()->routeIs('website.reviews.*') ? 'active' : '' }}"
+                           href="{{ route('website.reviews.index') }}">
+                            <i class="bi bi-star me-2"></i> Reviews
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <a class="dropdown-item d-flex justify-content-between align-items-center {{ request()->routeIs('website.messages.*') ? 'active' : '' }}"
+                           href="{{ route('website.messages.index') }}">
+                            <span><i class="bi bi-envelope me-2"></i> Messages &amp; replies</span>
+
+                            @if ($unreadWebsiteMessages > 0)
+                                <span class="badge rounded-pill text-bg-danger">{{ $unreadWebsiteMessages }}</span>
+                            @endif
+                        </a>
+                    </li>
+
+                    @if (config('site.public_url'))
+                        <li>
+                            <a class="dropdown-item" href="{{ config('site.public_url') }}" target="_blank" rel="noopener">
+                                <i class="bi bi-box-arrow-up-right me-2"></i> Open the website
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+            </div>
             <a class="nav-link" href="{{ route('settings.edit') }}">
                 Settings
             </a>
@@ -222,6 +316,8 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     {{-- Application Scripts --}}
     <script>

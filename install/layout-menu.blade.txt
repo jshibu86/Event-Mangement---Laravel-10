@@ -1,0 +1,11 @@
+{{-- 3) resources/views/layouts/app.blade.php
+     Add this link in the navbar, for example right after the "Events" link.
+     The red number is the count of unread website messages. --}}
+
+<a class="nav-link" href="{{ route('website.index') }}">
+    Website
+    @php($unreadWebsiteMessages = \App\Models\SiteContactMessage::where('status', 'new')->count())
+    @if ($unreadWebsiteMessages > 0)
+        <span class="badge rounded-pill text-bg-danger">{{ $unreadWebsiteMessages }}</span>
+    @endif
+</a>
