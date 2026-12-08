@@ -26,7 +26,7 @@ class SiteMedia
 
         $disk = config('filesystems.media_disk', 'public');
 
-        return $disk === 's3' ? 's3' : $disk;
+        return $disk === 's3' ? 's3_public' : $disk;
     }
 
     /** Save an uploaded image under a random name and return its path. */

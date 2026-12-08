@@ -85,8 +85,10 @@ class SettingsController extends Controller
 
         // Logo: upload the new file and delete the old one
         if ($r->hasFile('logo')) {
-            $path = static::uploadFile($r->file('logo'), 'branding', AppSetting::value('logo'));
-            AppSetting::updateOrCreate(['key' => 'logo'], ['value' => $path]);
+            AppSetting::branding()
+                ->addMediaFromRequest('logo')
+                ->usingFileName(Str::uuid().'.'.$r->file('logo')->extension())
+                ->toMediaCollection('logo');
         }
 
         return back()->with('success', 'Settings and mail configuration saved.');
