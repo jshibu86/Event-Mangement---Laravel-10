@@ -77,7 +77,7 @@ MD,
 ],
 
     'ui' => [
-        'title' => null,
+        'title' => "Event Mangement",
     ],
 
     /*
@@ -88,7 +88,8 @@ MD,
         'enabled' => env('SCRAMBLE_DEV_TOOLS', env('APP_DEBUG', false)),
     ],
 
-    'renderer' => 'elements',
+    // 'renderer' => 'elements',
+    'renderer' => 'elements', 
 
     'renderers' => [
         /*
@@ -107,12 +108,22 @@ MD,
         /*
          * Scalar API reference config options: https://scalar.com/products/api-references/configuration
          */
+        // 'scalar' => [
+        //     'view' => 'scramble::scalar',
+        //     'cdn' => 'https://cdn.jsdelivr.net/npm/@scalar/api-reference',
+        //     'theme' => 'laravel',
+        //     'proxyUrl' => 'https://proxy.scalar.com',
+        //     'darkMode' => false,
+        //     'showDeveloperTools' => 'never',
+        //     'agent' => ['disabled' => true],
+        //     'credentials' => 'include',
+        // ],
         'scalar' => [
             'view' => 'scramble::scalar',
             'cdn' => 'https://cdn.jsdelivr.net/npm/@scalar/api-reference',
-            'theme' => 'laravel',
+            'theme' => 'purple',        // e.g. laravel, default, purple, moon, solarized, bluePlanet, saturn, kepler, mars, deepSpace
             'proxyUrl' => 'https://proxy.scalar.com',
-            'darkMode' => false,
+            'darkMode' => true,
             'showDeveloperTools' => 'never',
             'agent' => ['disabled' => true],
             'credentials' => 'include',
